@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Features — Loom</title>
+<script>
+  let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  try { mode = localStorage.getItem('loom-theme') || mode } catch {}
+  document.documentElement.dataset.theme = mode;
+</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="features.css">
+<script defer src="features.js"></script>
+</head>
+<body>
+<div class="mast"><a href="index.html">← Loom</a><h1>Features</h1><a href="getting-started.html">Get started ↗</a></div>
+<main class="tour">
+  <div class="choices" role="group" aria-label="Choose a feature">
+    <button aria-controls="themes" aria-pressed="true">Themes</button>
+    <button aria-controls="preview" aria-pressed="false">Live PDF</button>
+    <button aria-controls="agents" aria-pressed="false">Agent edits</button>
+    <button aria-controls="studio" aria-pressed="false">Manuscript Studio</button>
+    <button aria-controls="verification" aria-pressed="false">Verification</button>
+    <button aria-controls="references" aria-pressed="false">arXiv references</button>
+    <button aria-controls="history" aria-pressed="false">History</button>
+  </div>
+  <section id="themes">
+    <h2>Six themes, each in light and dark.</h2>
+    <p>Choose a palette for the editor and sidebar. The paper stays white, just as it will print.</p>
+    <button id="frame" aria-describedby="hint" aria-label="Play theme tour">
+      <img src="assets/loom-dark.png" width="1600" height="1000" alt="Loom in dark mode with LaTeX beside a two-column paper">
+    </button>
+    <div class="controls">
+      <button id="previous" aria-label="Previous theme">←</button>
+      <span id="name">Loom · Dark</span>
+      <button id="next" aria-label="Next theme">→</button>
+      <button id="play">▷ Play</button>
+    </div>
+    <small id="hint">Click the workspace to play or pause.</small>
+  </section>
+  <section id="preview" hidden>
+    <h2>From source to typeset page.</h2>
+    <p>Pause while writing and Loom builds your PDF locally. Double-click a passage in the preview to jump back to its source.</p>
+    <div class="sample">
+      <div><small>main.tex</small><pre><span class="command">\section</span><span class="brace">{</span>State estimation<span class="brace">}</span>
+The prediction step is
+<span class="command">\begin</span>{equation}
+  <span class="command">\hat</span>{x}_k^- = F <span class="command">\hat</span>{x}_{k-1}
+<span class="command">\end</span>{equation}</pre></div>
+      <div class="paper"><strong>I. State estimation</strong><p>The prediction step is</p><i>x̂<sub>k</sub><sup>−</sup> = F x̂<sub>k−1</sub></i>　(1)</div>
+    </div>
+  </section>
+  <section id="agents" hidden>
+    <h2>Ask for an edit in context.</h2>
+    <p>Select a passage or attach a build log. Connect Codex or OpenCode to suggest changes, then review the diff and undo edits you don’t want.</p>
+    <div class="sample">
+      <div><small>Selected passage · main.tex</small><p>“Make the result more precise. Keep both error values.”</p></div>
+      <div><small>Example revision</small><p><del>The filter did better (0.169 vs. 0.124).</del></p><ins>The filter’s RMSE was 0.124, compared with 0.169 for the observations.</ins></div>
+    </div>
+  </section>
+  <section id="studio" hidden>
+    <h2>See how the paper fits together.</h2>
+    <p>Open Manuscript Studio with Ctrl + Shift + M. Compare section lengths, check reading time and select a section to jump straight to its source.</p>
+    <div class="sample">
+      <div><small>Example overview</small><p>2,700 words · 12 min read</p><p>4 sections · 18 citations</p></div>
+      <div class="balance"><small>Words by section</small>
+        <div>Introduction <span>540</span></div><meter min="0" max="1000" value="540">540</meter>
+        <div>Methods <span>945</span></div><meter min="0" max="1000" value="945">945</meter>
+        <div>Results <span>810</span></div><meter min="0" max="1000" value="810">810</meter>
+        <div>Discussion <span>405</span></div><meter min="0" max="1000" value="405">405</meter>
+      </div>
+    </div>
+  </section>
+  <section id="verification" hidden>
+    <h2>Catch a broken reference before submission.</h2>
+    <p>Run a quality check for missing citation keys, duplicate labels and undefined references. Submission preflight also flags missing files before you export an arXiv ZIP.</p>
+    <div class="sample">
+      <div><small>Example · results.tex</small><pre>As shown in Fig.~<span class="command">\ref</span>{fig:fit},
+the estimate follows the signal.
+
+<span class="command">\label</span>{fig:filter}</pre></div>
+      <div><small>Undefined reference</small><p>The figure is labelled <code>fig:filter</code>. Match the key in the reference.</p><pre>\ref{<del>fig:fit</del> <ins>fig:filter</ins>}</pre></div>
+    </div>
+  </section>
+  <section id="references" hidden>
+    <h2>From arXiv to a citation.</h2>
+    <p>Search arXiv from the editor, read the abstract and preview the BibTeX entry. Choose a citation key, add the record to your bibliography and cite it where you’re writing.</p>
+    <div class="sample">
+      <div><small>Example search · arXiv</small><p>Attention Is All You Need</p><small>Vaswani et al. · 1706.03762</small></div>
+      <div><small>main.tex</small><pre>The Transformer uses
+self-attention~<span class="command">\cite</span><span class="brace">{</span>vaswani2017<span class="brace">}</span>.</pre></div>
+    </div>
+  </section>
+  <section id="history" hidden>
+    <h2>Go back to a working draft.</h2>
+    <p>Checkpoints preserve the files in your project together. Restore an earlier version of the manuscript, its bibliography and its figures. Loom takes another checkpoint before restoring.</p>
+    <div class="sample">
+      <div><small>Project history</small><p>○　Before review</p><p>●　Revised manuscript</p></div>
+      <div><small>Before review</small><pre>main.tex
+references.bib
+figures/trajectory.tex</pre></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
