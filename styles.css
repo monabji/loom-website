@@ -179,6 +179,7 @@ article > :is(h2,p,a) span { display: inline-block; transform-origin: left cente
   #theme { right: 1vw }
 }
 #easter { padding: clamp(18px, 4vw, 32px) }
+#creator a { display: block; width: fit-content; margin: 12px 0; text-underline-offset: 4px }
 .files { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px }
 .files { text-underline-offset: 4px }
 @media (prefers-reduced-motion: no-preference) {
