@@ -172,7 +172,7 @@ function restoreText(page) {
 
 function openSection(page) {
   const film = page === 'film';
-  document.querySelector('#title').textContent = film ? 'Orbit IX' : page + '.tex';
+  document.querySelector('#title').textContent = film ? '' : page + '.tex';
   video.hidden = !film;
   article = film ? null : document.getElementById(page);
   editor.hidden = film || reducedMotion.matches;
